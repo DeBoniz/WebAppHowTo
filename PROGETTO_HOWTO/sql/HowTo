@@ -1,0 +1,361 @@
+--
+-- PostgreSQL database dump
+--
+
+-- Dumped from database version 17.0
+-- Dumped by pg_dump version 17.0
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: classifica; Type: TABLE; Schema: public; Owner: www
+--
+
+CREATE TABLE public.classifica (
+    id_table integer NOT NULL,
+    likes integer DEFAULT 0,
+    codice_contenuto integer
+);
+
+
+ALTER TABLE public.classifica OWNER TO www;
+
+--
+-- Name: classifica_id_table_seq; Type: SEQUENCE; Schema: public; Owner: www
+--
+
+CREATE SEQUENCE public.classifica_id_table_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.classifica_id_table_seq OWNER TO www;
+
+--
+-- Name: classifica_id_table_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: www
+--
+
+ALTER SEQUENCE public.classifica_id_table_seq OWNED BY public.classifica.id_table;
+
+
+--
+-- Name: contenuti; Type: TABLE; Schema: public; Owner: www
+--
+
+CREATE TABLE public.contenuti (
+    id_cont integer NOT NULL,
+    id_utente integer,
+    titolo character varying(255) NOT NULL,
+    descrizione text NOT NULL,
+    id_url integer,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    categoria text NOT NULL,
+    codice_contenuto integer NOT NULL
+);
+
+
+ALTER TABLE public.contenuti OWNER TO www;
+
+--
+-- Name: contenuti_id_cont_seq; Type: SEQUENCE; Schema: public; Owner: www
+--
+
+CREATE SEQUENCE public.contenuti_id_cont_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.contenuti_id_cont_seq OWNER TO www;
+
+--
+-- Name: contenuti_id_cont_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: www
+--
+
+ALTER SEQUENCE public.contenuti_id_cont_seq OWNED BY public.contenuti.id_cont;
+
+
+--
+-- Name: urls; Type: TABLE; Schema: public; Owner: www
+--
+
+CREATE TABLE public.urls (
+    id_url integer NOT NULL,
+    url text NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.urls OWNER TO www;
+
+--
+-- Name: urls_id_url_seq; Type: SEQUENCE; Schema: public; Owner: www
+--
+
+CREATE SEQUENCE public.urls_id_url_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.urls_id_url_seq OWNER TO www;
+
+--
+-- Name: urls_id_url_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: www
+--
+
+ALTER SEQUENCE public.urls_id_url_seq OWNED BY public.urls.id_url;
+
+
+--
+-- Name: utenti; Type: TABLE; Schema: public; Owner: www
+--
+
+CREATE TABLE public.utenti (
+    id_utente integer NOT NULL,
+    username character varying(50) NOT NULL,
+    password character varying(255) NOT NULL,
+    email character varying(100) NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.utenti OWNER TO www;
+
+--
+-- Name: utenti_id_utente_seq; Type: SEQUENCE; Schema: public; Owner: www
+--
+
+CREATE SEQUENCE public.utenti_id_utente_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.utenti_id_utente_seq OWNER TO www;
+
+--
+-- Name: utenti_id_utente_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: www
+--
+
+ALTER SEQUENCE public.utenti_id_utente_seq OWNED BY public.utenti.id_utente;
+
+
+--
+-- Name: classifica id_table; Type: DEFAULT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.classifica ALTER COLUMN id_table SET DEFAULT nextval('public.classifica_id_table_seq'::regclass);
+
+
+--
+-- Name: contenuti id_cont; Type: DEFAULT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.contenuti ALTER COLUMN id_cont SET DEFAULT nextval('public.contenuti_id_cont_seq'::regclass);
+
+
+--
+-- Name: contenuti codice_contenuto; Type: DEFAULT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.contenuti ALTER COLUMN codice_contenuto SET DEFAULT nextval('public.contenuti_id_cont_seq'::regclass);
+
+
+--
+-- Name: urls id_url; Type: DEFAULT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.urls ALTER COLUMN id_url SET DEFAULT nextval('public.urls_id_url_seq'::regclass);
+
+
+--
+-- Name: utenti id_utente; Type: DEFAULT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.utenti ALTER COLUMN id_utente SET DEFAULT nextval('public.utenti_id_utente_seq'::regclass);
+
+
+--
+-- Data for Name: classifica; Type: TABLE DATA; Schema: public; Owner: www
+--
+
+COPY public.classifica (id_table, likes, codice_contenuto) FROM stdin;
+\.
+
+
+--
+-- Data for Name: contenuti; Type: TABLE DATA; Schema: public; Owner: www
+--
+
+COPY public.contenuti (id_cont, id_utente, titolo, descrizione, id_url, created_at, updated_at, categoria, codice_contenuto) FROM stdin;
+29	24	LogoNike	LogoNike	10	2024-12-12 16:02:26.300894	2024-12-12 16:02:26.300894	sport	30
+\.
+
+
+--
+-- Data for Name: urls; Type: TABLE DATA; Schema: public; Owner: www
+--
+
+COPY public.urls (id_url, url, created_at) FROM stdin;
+10	../media/14414661-nike-swoosh-logo-su-trasparente-sfondo-gratuito-vettoriale.jpg	2024-12-12 16:02:26.298422
+\.
+
+
+--
+-- Data for Name: utenti; Type: TABLE DATA; Schema: public; Owner: www
+--
+
+COPY public.utenti (id_utente, username, password, email, created_at) FROM stdin;
+24	ema	$2y$10$6UMgkHwJeoom.fxaK/NzEutRcJabKblKPhcl0ZLJo8JFHusewWMGy	ema@ema.ema	2024-12-12 16:02:05.115601
+\.
+
+
+--
+-- Name: classifica_id_table_seq; Type: SEQUENCE SET; Schema: public; Owner: www
+--
+
+SELECT pg_catalog.setval('public.classifica_id_table_seq', 1, false);
+
+
+--
+-- Name: contenuti_id_cont_seq; Type: SEQUENCE SET; Schema: public; Owner: www
+--
+
+SELECT pg_catalog.setval('public.contenuti_id_cont_seq', 30, true);
+
+
+--
+-- Name: urls_id_url_seq; Type: SEQUENCE SET; Schema: public; Owner: www
+--
+
+SELECT pg_catalog.setval('public.urls_id_url_seq', 10, true);
+
+
+--
+-- Name: utenti_id_utente_seq; Type: SEQUENCE SET; Schema: public; Owner: www
+--
+
+SELECT pg_catalog.setval('public.utenti_id_utente_seq', 24, true);
+
+
+--
+-- Name: classifica classifica_pkey; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.classifica
+    ADD CONSTRAINT classifica_pkey PRIMARY KEY (id_table);
+
+
+--
+-- Name: contenuti codice_contenuto; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.contenuti
+    ADD CONSTRAINT codice_contenuto UNIQUE (codice_contenuto);
+
+
+--
+-- Name: contenuti contenuti_pkey; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.contenuti
+    ADD CONSTRAINT contenuti_pkey PRIMARY KEY (id_cont);
+
+
+--
+-- Name: contenuti id_url; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.contenuti
+    ADD CONSTRAINT id_url UNIQUE (id_url);
+
+
+--
+-- Name: urls urls_pkey; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.urls
+    ADD CONSTRAINT urls_pkey PRIMARY KEY (id_url);
+
+
+--
+-- Name: utenti utenti_email_key; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.utenti
+    ADD CONSTRAINT utenti_email_key UNIQUE (email);
+
+
+--
+-- Name: utenti utenti_pkey; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.utenti
+    ADD CONSTRAINT utenti_pkey PRIMARY KEY (id_utente);
+
+
+--
+-- Name: utenti utenti_username_key; Type: CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.utenti
+    ADD CONSTRAINT utenti_username_key UNIQUE (username);
+
+
+--
+-- Name: classifica codice_contenuto; Type: FK CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.classifica
+    ADD CONSTRAINT codice_contenuto FOREIGN KEY (codice_contenuto) REFERENCES public.contenuti(codice_contenuto) NOT VALID;
+
+
+--
+-- Name: contenuti contenuti_id_autore_fkey; Type: FK CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.contenuti
+    ADD CONSTRAINT contenuti_id_autore_fkey FOREIGN KEY (id_utente) REFERENCES public.utenti(id_utente);
+
+
+--
+-- Name: contenuti contenuti_url_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: www
+--
+
+ALTER TABLE ONLY public.contenuti
+    ADD CONSTRAINT contenuti_url_id_fkey FOREIGN KEY (id_url) REFERENCES public.urls(id_url);
+
+
+--
+-- PostgreSQL database dump complete
+--
+

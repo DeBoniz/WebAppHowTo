@@ -1,0 +1,654 @@
+/* in questa sezione andiamo adefinire degli stili generali per la pagina , definendo attributi per il tag html e body*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #24292f;
+    color: #e8eaed;
+}
+
+/* sezione header , andiamo a definire qui stili di colore e posizionamento all'interno nella pagina entrando poi nello specifico
+con .logo , searchbar e bottoni di accesso */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    justify-content: space-between;
+    background-color: #24292f;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    border-bottom: 1px solid #374151;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    
+}
+
+header .logo img {
+    max-width: 80px;
+}
+
+.search-bar {
+    display: flex;
+    justify-content: flex;
+    align-items: center;
+    flex-grow: 1; /* Consente alla barra di ricerca di occupare lo spazio rimanente */
+    width: 50%;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: 10%;
+
+   
+}
+
+.search-bar input {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #5f6368;
+    width: 100%; /* Occupa tutto lo spazio disponibile nella barra */
+    max-width: 300px; /* Limita la larghezza massima */
+    border-radius: 4px;
+    background-color: #2d333a;
+    color: #e8eaed;
+}
+
+/*definiamo nella seguente parte di css tutti gli stili di visualizzazione dei contenuti multimediali all'interno della sezione contenuti*/
+
+.aggiungiContenuto,
+.auth-buttons {
+    display: flex;
+    align-items: center;
+     /* Spaziatura uniforme tra gli elementi */
+    flex-shrink: 0; /* Evita che gli elementi si comprimano */
+}
+
+.aggiungiContenuto a {
+    cursor: pointer;
+}
+
+.aggiungiContenuto img {
+    padding: 8px;
+    width: 50px;
+    height: auto;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.aggiungiContenuto img:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.auth-buttons span {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.auth-buttons button {
+    padding: 8px;
+    color: #00bcd4 ;
+    border: 1px solid #00bcd4;
+    background-color: #24292f ;
+    cursor: pointer;
+    border-radius: 10px;
+}
+.auth-buttons button#login{
+    margin-right: 10px;
+}
+.auth-buttons button#registrati{
+    margin-right: 1.7vw;
+}
+.auth-buttons button:hover{
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+.auth-buttons a img {
+    padding: 8px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.auth-buttons img {
+    margin: 5px;
+    width: 45px;
+    height: 45px;
+    transition: transform 0.2s ease;
+  
+}
+
+.auth-buttons img:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+
+/* Container principale centrale, definiamo in modo diverso l'altezza perchè non vogliamo che sia fissata per una pagina
+ma deve estendersi in base ai contenuti inseriti*/
+.container {
+    display: flex;
+    height: calc(100% - 60px);
+    margin-top: 60px;
+}
+
+/* Sidebar di sinistra , andiamo a fissare la posizione rispetto alla pagina , anche se scorriamo il container centrale, le 2 sidebar devono rimanere 
+fisse , successivamene entriamo nel dettaglio dando stili ai suoi elementi , come il menu */
+aside.left {
+    position: fixed;
+    width: 250px;
+    height: calc(100% - 60px);
+    background-color: #24292f;
+    padding: 20px;
+    border-right: 1px solid #374151;
+    overflow:scroll;
+}
+
+aside.left ul {
+    padding-top: 20px;
+}
+aside.left ul li {
+    margin-bottom: 50px;
+    display: flex;
+     align-items: center; 
+    gap: 20px; 
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+aside.left ul :hover{
+    background-color: #2d333a;
+    border-radius: 4px;
+    padding: 3px;
+}
+aside.left li :hover {
+    background-color: transparent;
+}
+
+aside.left ul li img {
+    width: 24px; 
+    height: auto;  
+}
+
+aside.left a{
+    color: #00bcd4; /* Colore del testo */
+    text-decoration: none; /* Rimuove la sottolineatura */
+    background-color: transparent; /* Nessuno sfondo */
+}
+
+/* Sidebar destra, vedere descrizione della sidebar sidi sinistra*/
+aside.right {
+    display: flex;
+    position: fixed;
+    right: 0;
+    align-items: center;
+    flex-direction: column;
+    width: 250px;
+    height: calc(100% - 60px);
+    background-color: #24292f;
+    padding: 20px;
+    border-left: 1px solid #374151;
+    overflow-y: auto;
+
+}
+
+aside.right h2 {
+    color: #00bcd4;
+    margin-bottom: 20px;
+    font-size: medium;
+}
+
+aside.right ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside.right ul li {
+    background-color: #24292f;
+    color: #00bcd4;
+    padding: 6px 8px;
+    text-align: center;
+    border-radius: 4px;
+    border-bottom: 1px solid #00bcd4;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+aside.right ul li:hover {
+    background-color: #00bcd4;
+    color : #24292f;
+}
+
+aside.right ul li strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+aside.right ul li span {
+    font-size: 12px;
+    font-weight: normal;
+}
+
+
+/* Contenuto principale , a differenza del cotainer principale qui andiamo a definire gli elementi interni , i contenuti multimediali veri e propri*/
+main {
+    flex: 1;
+    margin-left: 250px;
+    margin-right: 250px;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+main h2 {
+    text-align: center;
+    color: #00bcd4;
+    margin: 0;
+}
+
+.tutorial {
+background-color: #24292f; 
+border: 1px solid #374151; 
+border-radius: 10px;
+padding: 15px;
+margin-bottom: 20px; 
+position: relative;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+transition: transform 0.3s ease-in-out;
+}
+.autore {
+    text-align: right;
+    font-style: italic;
+}
+
+.tutorial img {
+max-width: 50vw; 
+max-height: 50vh; 
+height: auto; 
+object-fit: contain;
+margin: 20px auto; 
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); 
+display: block; 
+padding: 0; 
+cursor: pointer;
+}
+
+.tutorial video {
+max-width: 50vw; 
+max-height: 50vh; 
+height: auto; 
+object-fit: contain;
+margin: 20px auto; 
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); 
+display: block; 
+padding: 0; 
+}
+
+.tutorial h3 {
+font-size: 20px;
+color: #00bcd4;
+margin-bottom: 10px;
+}
+
+.tutorial h7 {
+margin-bottom: 10px;
+padding-left:10px;
+}
+
+.tutorial p {
+font-size: 14px;
+color: #e8eaed;
+}
+
+/*sezione like , definiamo come il simbolo like deve essere visualizzato e la posizione rispetto agli  altri elementi della pagina. */
+.like-section {
+    display: block;  
+    margin-bottom: 10px;
+}
+
+.like-section img {
+    display: inline-block;  
+    margin-right: 10px;
+}
+
+.like-section span {
+    display: inline-block;  
+}
+
+.like-section {
+    display: flex;
+    align-items: center;    
+    background: #24292f; 
+    border-radius: 18px; 
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    width: fit-content;
+    
+}
+
+.like-icon {
+    width: 24px; 
+    height: 24px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.3s ease;
+}
+
+.like-icon:hover {
+    transform: scale(1.2); /* Ingrandisce leggermente */
+    filter: brightness(1.2); 
+}
+
+.like-count {
+    font-weight: bold;
+    color: #e8eaed; /* Colore del testo */
+    font-size: 16px;
+}
+.comment-item p {
+margin: 0;
+line-height: 1.4;
+}
+
+
+/* Commenti , definite le posizioni rispetto agli elementi della pagina, formattazione  e decorazioni per migliorarne la visibiltà*/
+
+.comment {
+margin-top : 10px;
+padding: 5px;
+
+}
+.comment-section{
+    display:block;
+    margin-top: 20px;
+}
+div.comments-section {
+margin-top: 20px;
+padding-top: 10px;
+padding : 20px;
+border-top: 1px solid #5f6368;
+max-height: 300px;
+overflow-y: auto;
+border-radius: 5px;
+scrollbar-color: #24292f;
+scrollbar-width: thin;
+border-bottom: 1px solid #5f6368; 
+border-radius: 8px; 
+box-shadow: inset 0px 2px 4px rgba(0, 0, 0, 0.4), 
+inset 0px -2px 4px rgba(0, 0, 0, 0.3); 
+}
+
+
+#comments-section h3 {
+font-size: 16px;
+color: #00bcd4;
+margin-bottom: 10px;
+}
+
+/* Singolo commento */
+.comment-item {
+display: flex;
+align-items: flex-start;
+padding: 15px ;
+border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Linea separatoria */
+color: #e8eaed;
+margin-bottom: 15px; /* Spazio extra tra i commenti */
+}
+
+
+.comment-item:last-child {  /*REQUISITO USATO PER RIMUOVERE L'ULTIMA RIGA DEL COMMENTO PER UN'ESTETICA MIGLIORE*/
+border-bottom: none;
+margin-bottom: 0; 
+}
+
+.comment-item p {
+margin: 0;
+line-height: 1.4;
+}
+
+/* Input dei commenti */
+#salvaCommento-form {
+display: flex;
+flex-direction: column;
+gap: 10px;
+margin-top: 10px;
+}
+
+#salvaCommento-form textarea {
+width: 100%;
+padding: 10px;
+font-size: 14px;
+border: 1px solid #5f6368;
+border-radius: 5px;
+background-color: #2d333a;
+color: #e8eaed;
+resize: none;
+}
+
+#salvaCommento-form button {
+align-self: flex-end;
+padding: 8px 12px;
+font-size: 14px;
+background-color: #00bcd4;
+color: #fff;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+transition: background-color 0.2s ease;
+}
+
+#salvaCommento-form button:hover {
+background-color: #0097a7; /* Cambia colore al passaggio */
+}
+
+/* Seleziona il primo commento- REQUISITO FIRST CHILD */
+.comment-item:first-child {
+font-weight: bold;
+color: #00bcd4;
+}
+
+/* Commenti alternati - REQUISITO UNIONE DI SELETTORI */
+.comment-item:nth-child(odd) {
+background-color: #2d333a;
+}
+
+.comment-item:nth-child(even) {
+background-color: #24292f;
+}
+
+main .content-box {
+    background-color: #2d333a;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 10px;
+    background-color: #2d333a;
+    border-radius: 8px;
+}
+
+.video-container video {
+    width: 100%;
+    height: 450px; /* Dimensione fissa per uniformare i video */
+    border-radius: 6px;
+}
+
+
+.aggiungiContenuto{
+    margin-right: 100px;
+}
+.aggiungiContenuto button{
+    padding: 8px 15px;
+    font-size: 16px;
+    background-color: #00bcd4;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 1px;
+}
+
+/*in seguito si specifica lo stile del footer, le caratteristiche dinamiche e la sua visibilità*/
+footer {
+    display: flex;
+    gap: 120px;
+    background-color: #2d333a;
+    padding: 3px;
+    border-top: 1px solid grey;
+    position: fixed;
+    bottom: 0; 
+    width: 100%; 
+    font-size: 11px;
+    transform: translateY(100%); 
+    transition: transform 0.3s;
+}
+
+footer.visible {
+    transform: translateY(0); 
+}
+
+footer .logo img {
+    max-width: 80px; 
+}
+
+footer div {
+    display: flex;
+    align-items: flex-start;
+    color:grey;
+}
+
+footer h3{
+    color:#00BCD4;
+}
+
+footer a{
+    color:white;
+    text-decoration: none;
+}
+
+footer a:hover{
+    color:#00BCD4;
+}
+
+footer ul {
+    list-style-type: none;
+}
+
+footer li{
+    margin: 3px ;
+}
+
+.footer-contattaci {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.footer-privacy {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.footer-chisiamo {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+
+/*definiamo la visualizzazione ingrandita di un' immagine*/
+#image.zoomed {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1000; 
+    max-width: 90vw; 
+    max-height: 50vh;
+    transform: translate(-50%, -50%) scale(1.5); 
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease-out;
+    opacity: 1;
+}
+
+#image.zoomed:hover {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0.9;
+}
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); 
+    backdrop-filter: blur(5px); 
+    z-index: 999; 
+    display: none; 
+}
+
+
+.AltroButton { /*Per allinearlo al centro*/
+    justify-content: center;
+    display: flex;
+}
+.AltroButton button{
+    padding: 8px 15px;
+    justify-content: center;
+    display: flex;
+    font-size: 24px;
+    font-style: bold;
+    background-color: #00bcd4;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 1px;
+}
+
+
+
+
+/*con media definiamo le regole di visualizzazione in caso di variazione in base al device o alla finestra*/
+@media (max-width: 900px) {
+    aside.left,
+    aside.right {
+        display: none; /* Nascondi le sidebar */
+    }
+
+    main {
+        margin-left: 0; /* Rimuovi lo spazio riservato alla sidebar sinistra */
+        margin-right: 0; /* Rimuovi lo spazio riservato alla sidebar destra */
+        width: 100%; /* Fai occupare tutto lo spazio disponibile */
+    }
+
+    header {
+        
+         /* Adatta l'altezza del contenitore */
+        padding: 10px; /* Riduci il padding per risparmiare spazio */
+    }
+
+    
+
+    .search-bar {
+        /*flex: 1 1 100%; /* La barra di ricerca occupa l'intera larghezza disponibile */
+        width: 80%;
+        justify-content: center;
+        margin-right: 10px;
+    }
+    .aggiungiContenuto{
+        margin-right: 10px;
+    }
+}
+

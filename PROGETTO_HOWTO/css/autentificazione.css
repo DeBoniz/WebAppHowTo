@@ -1,0 +1,151 @@
+header {
+    position: fixed; /* Rende il header fisso */
+    top: 0;
+    left: 0;
+    width: 100%; /* Larghezza totaleeee */
+    height: 60px; /* Altezza fissa */
+    background-color: #25292e; /* Sfondo scuro */
+    z-index: 1000; /* Garantisce che stia sopra altri elementi */
+    display: flex;
+    align-items: center;
+    color: #e4e5e6;
+    padding: 10px 20px;
+}
+
+/* Sidebar sinistra */
+aside.left {
+    position: fixed; /* Rende la sidebar sinistra fissa */
+    top: 60px; /* Posiziona sotto l'header */
+    left: 0;
+    width: 250px; /* Larghezza fissa */
+    height: calc(100% - 60px); /* Occupa tutto lo spazio disponibile sotto l'header */
+    background-color: #25292e;
+    padding: 20px;
+    overflow-y: auto; /* Abilita lo scorrimento interno se necessario */
+    border-right: 1px solid #3b4148;
+}
+
+/* Sidebar destra */
+aside.right {
+    position: fixed; /* Rende la sidebar destra fissa */
+    top: 60px; /* Posiziona sotto l'header */
+    right: 0;
+    width: 250px; /* Larghezza fissa */
+    height: calc(100% - 60px); /* Occupa tutto lo spazio disponibile sotto l'header */
+    background-color: #25292e;
+    padding: 20px;
+    overflow-y: auto; /* Abilita lo scorrimento interno se necessario */
+    border-left: 1px solid #3b4148;
+}
+
+/* Contenuto principale */
+main {
+    margin: 60px 250px; /* Rispetta lo spazio occupato da header e sidebars */
+    padding: 20px;
+    overflow-y: auto; /* Abilita lo scorrimento verticale del contenuto */
+    background-color: #1c2025; /* Sfondo diverso dal contenitore */
+    color: #e4e5e6;
+    min-height: calc(100vh - 60px); /* Assicura che il contenuto riempia lo spazio */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+body { /* Settiamo i componenti al centro del body con uno sfondo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 1080px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1c2025; /* Colore di sfondo dark coerente */
+    color: #e4e5e6; /* Testo chiaro per contrasto */
+}
+
+.container { /* Riquadro centrale di login/registrati con ombra */
+    width: 100%;
+    max-width: 400px;
+    background: #25292e; /* Colore leggermente diverso dallo sfondo */
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Ombra per il contenitore */
+    text-align: center;
+    border-radius: 12px;
+    
+    position: sticky;
+    top : 40px;
+}
+
+.logo {
+    margin-bottom: 20px;
+}
+
+.logo img {
+    max-width: 100px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #00b4d8; /* Colore evidenziato per i titoli */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+label {
+    font-size: 16px;
+    color: #00b4d8;
+    flex: 1;
+    text-align: left;
+}
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+input {
+    flex: 3;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #3b4148;
+    border-radius: 6px;
+    background: #2d333a; /* Sfondo degli input coerente con il tema */
+    color: #e4e5e6; /* Testo chiaro */
+}
+
+input:focus {
+    outline: none;
+    border-color: #00b4d8; /* Colore in evidenza quando si clicca sull'input */
+}
+
+button {
+    padding: 12px;
+    font-size: 16px;
+    background-color: #00b4d8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover { /* Colora di una tonalità più scura il bottone al passaggio del mouse */
+    background-color: #005f73;
+}
+
+.switch {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #00b4d8;
+    text-decoration: none;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
